@@ -1,0 +1,30 @@
+# Python & Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Word temporary lock files
+~$*.docx
+
+# Quartus Prime generated artifacts
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.sof
+*.pof
+*.qws
+
+# ModelSim / Questa generated artifacts
+work/
+transcript
+vsim.wlf
+*.vcd
+*.wlf
