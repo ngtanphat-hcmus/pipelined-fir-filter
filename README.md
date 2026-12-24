@@ -16,7 +16,7 @@ Thiết kế và kiểm chứng phần cứng mạch lọc thông thấp **FIR 1
 * **Giai đoạn 0 — Đặt vấn đề & Phân tích kiến trúc gốc**
   * [x] Chặng 1: Sơ đồ phần cứng 4-tap, Adder Chain vs Binary Adder Tree & tính Critical Path ([docs/01_architecture_analysis.md](docs/01_architecture_analysis.md))
   * [x] Chặng 2: Thiết kế Pipelining (chèn `D-FF`, tính $F_{max}$, Latency & số thanh ghi) ([docs/01_architecture_analysis.md](docs/01_architecture_analysis.md))
-  * [ ] Chặng 3: Tính tay số học Fixed-Point $Q_{1.15}$ (nhân $\to$ cộng $\to$ phình bit $\to$ cắt `[30:15]` & bão hòa)
+  * [x] Chặng 3: Tính tay số học Fixed-Point $Q_{1.15}$ (nhân $\to$ cộng $\to$ phình bit $\to$ cắt `[30:15]` & bão hòa) ([docs/02_fixed_point_q15.md](docs/02_fixed_point_q15.md))
 * **Giai đoạn 1 — Python Golden Model (`Python/golden_model.ipynb`)**
   * [x] Stage 2.1: Sinh 16 hệ số Hamming, lượng tử hóa & so sánh sai số $Q_{1.7}$ / $Q_{1.15}$ / $Q_{1.31}$
   * [x] Stage 2.2: Mô phỏng bit-exact `fir_hardware_sim` cho Test Case 1 (`SQNR = 85.13 dB`, `0` saturation, max error `~1.25 LSB`)
@@ -37,5 +37,6 @@ Thiết kế và kiểm chứng phần cứng mạch lọc thông thấp **FIR 1
 ## Cấu trúc thư mục
 * [PROJECT_PLAN.md](PROJECT_PLAN.md) — Kế hoạch tổng thể của dự án
 * [docs/01_architecture_analysis.md](docs/01_architecture_analysis.md) — Phân tích Adder Chain, Binary Adder Tree và Pipelining (Chặng 1–2)
+* [docs/02_fixed_point_q15.md](docs/02_fixed_point_q15.md) — Số học Fixed-Point $Q_{1.15}$, Bit-Growth, ví dụ tính tay & quy tắc Saturation (Chặng 3)
 * [docs/01_stage1_spec_and_rationale.md](docs/01_stage1_spec_and_rationale.md) — Tài liệu tra cứu lý thuyết & đặc tả ban đầu
 * [Python/golden_model.ipynb](Python/golden_model.ipynb) — Mô hình tham chiếu bit-exact bằng Python
