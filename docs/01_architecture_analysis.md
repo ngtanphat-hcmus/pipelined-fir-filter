@@ -13,8 +13,9 @@ xuống phần cứng số (FPGA/ASIC), thiết kế gặp 2 nút thắt chính:
 
 ## 2. Chặng 1 — Adder Chain vs Binary Adder Tree (Chưa Pipeline)
 
+![4-Tap Adder Chain vs Binary Adder Tree](fir_4tap_chain_vs_tree.png)
+
 * File sơ đồ nguồn (`draw.io`): [fir_4tap_chain_vs_tree.drawio](fir_4tap_chain_vs_tree.drawio)
-  *(Mở bằng VS Code Draw.io Integration để xem/export ảnh PNG chèn vào báo cáo.)*
 
 Trong phần cứng song song, toàn bộ $N$ bộ nhân hoạt động đồng thời nên tầng nhân luôn chỉ tốn **$1 \times T_{mul} = 3\text{ ns}$** (không nhân lên $N$ lần như vòng lặp tuần tự trên CPU). Khác biệt nằm ở cách đấu dây các bộ cộng 2 ngõ vào:
 
@@ -28,6 +29,8 @@ Trong phần cứng song song, toàn bộ $N$ bộ nhân hoạt động đồng 
 ---
 
 ## 3. Chặng 2 — Pipelined Binary Adder Tree
+
+![4-Tap Pipelined Binary Adder Tree](fir_4tap_pipelined.png)
 
 * File sơ đồ nguồn (`draw.io`): [fir_4tap_pipelined.drawio](fir_4tap_pipelined.drawio)
 
