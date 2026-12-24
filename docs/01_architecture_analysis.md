@@ -2,9 +2,13 @@
 
 ## 1. Đặt vấn đề
 Khi chuyển công thức lọc số FIR từ toán học DSP:
-$$y[n] = \sum_{k=0}^{N-1} h[k] \cdot x[n-k]$$
+
+$$
+y[n] = \sum_{k=0}^{N-1} h[k] \cdot x[n-k]
+$$
+
 xuống phần cứng số (FPGA/ASIC), thiết kế gặp 2 nút thắt chính:
-1. **Chi phí số học:** Dùng số thực dấu phẩy động (`float` IEEE-754) tốn nhiều tài nguyên logic và năng lượng $\to$ chuyển sang số dấu phẩy tĩnh **Fixed-Point ($Q_{1.15}$)**.
+1. **Chi phí số học:** Dùng số thực dấu phẩy động (`float` IEEE-754) tốn nhiều tài nguyên logic và năng lượng $\to$ chuyển sang số dấu phẩy tĩnh **Fixed-Point** ($Q_{1.15}$).
 2. **Nút thắt tốc độ ($F_{max}$ / Throughput):** Một bộ cộng phần cứng cơ bản chỉ cộng được 2 ngõ vào cùng lúc. Nếu nối 15 bộ cộng nối tiếp nhau cho bộ lọc 16-tap, đường trễ tổ hợp dài nhất (*Critical Path*) tăng tuyến tính theo $N$, kéo tụt tần số hoạt động tối đa.
 
 Để phân tích rõ cơ chế tối ưu đường truyền dữ liệu trước khi viết Verilog cho 16-tap, ta mô hình hóa trên mạch **4-tap** với giả thiết độ trễ minh họa: $T_{mul} = 3\text{ ns}$ (bộ nhân) và $T_{add} = 2\text{ ns}$ (bộ cộng 2 ngõ vào).
@@ -17,7 +21,7 @@ xuống phần cứng số (FPGA/ASIC), thiết kế gặp 2 nút thắt chính:
 
 * File sơ đồ nguồn (`draw.io`): [fir_4tap_chain_vs_tree.drawio](fir_4tap_chain_vs_tree.drawio)
 
-Trong phần cứng song song, toàn bộ $N$ bộ nhân hoạt động đồng thời nên tầng nhân luôn chỉ tốn **$1 \times T_{mul} = 3\text{ ns}$** (không nhân lên $N$ lần như vòng lặp tuần tự trên CPU). Khác biệt nằm ở cách đấu dây các bộ cộng 2 ngõ vào:
+Trong phần cứng song song, toàn bộ $N$ bộ nhân hoạt động đồng thời nên tầng nhân luôn chỉ tốn $\mathbf{1 \times T_{mul} = 3\text{ ns}}$ (không nhân lên $N$ lần như vòng lặp tuần tự trên CPU). Khác biệt nằm ở cách đấu dây các bộ cộng 2 ngõ vào:
 
 * **Adder Chain (Nối tiếp):** Các bộ cộng xếp hàng nối đuôi nhau (`(((p0 + p1) + p2) + p3)`). Kết quả nhánh sau phải đợi tổng nhánh trước hoàn tất.
   * 4-tap: $T_{crit} = 3 + 3 \times 2 = \mathbf{9\text{ ns}}$ ($F_{max} \approx 111.1\text{ MHz}$).
@@ -53,4 +57,4 @@ Khi chèn thanh ghi **`D-FF`** cắt ngang sau tầng nhân và sau mỗi tầng
 | **2. Binary Adder Tree** (Chưa Pipeline) | $N$ / $N-1$ | $T_{mul} + \log_2(N)\,T_{add}$ | $7\text{ ns}$ | $11\text{ ns}$ | $\approx 90.9\text{ MHz}$ ($\times 3.0$) | Cùng số bộ cộng; giảm độ sâu $15 \to 4$ tầng |
 | **3. Pipelined Binary Tree** *(5 tầng)* | $N$ / $N-1$ | $\max(T_{mul},\, T_{add})$ | $3\text{ ns}$ | $3\text{ ns}$ | $\approx 333.3\text{ MHz}$ ($\times 11.0$) | Thêm **31 thanh ghi đa bit**; Latency = **5 chu kỳ** |
 
-> *Ghi chú: Mô hình lý thuyết dùng $T_{mul} = 3\text{ ns}$, $T_{add} = 2\text{ ns}$ và bỏ qua $T_{setup}$, $T_{clk-q}$ của Flip-Flop. Số đo phần cứng thực tế trên Cyclone V sẽ được cập nhật ở Giai đoạn 4 từ TimeQuest Timing Analyzer (Quartus 18.1).*
+> **Ghi chú:** Mô hình lý thuyết dùng $T_{mul} = 3\text{ ns}$, $T_{add} = 2\text{ ns}$ và bỏ qua $T_{setup}$, $T_{clk\text{-}q}$ của Flip-Flop. Số đo phần cứng thực tế trên Cyclone V sẽ được cập nhật ở Giai đoạn 4 từ TimeQuest Timing Analyzer (Quartus 18.1).

@@ -1,11 +1,11 @@
 # High-Throughput Pipelined 16-Tap FIR Filter (Fixed-Point Q1.15)
 
-Thiết kế và kiểm chứng phần cứng mạch lọc thông thấp **FIR 16-tap** dùng số học dấu phẩy tĩnh **$Q_{1.15}$** và kiến trúc **cây bộ cộng nhị phân đường ống (Pipelined Binary Adder Tree)** nhằm tối ưu $F_{max}$ và thông lượng (*Throughput*) trên FPGA (Intel Cyclone V / DE10).
+Thiết kế và kiểm chứng phần cứng mạch lọc thông thấp **FIR 16-tap** dùng số học dấu phẩy tĩnh $Q_{1.15}$ và kiến trúc **cây bộ cộng nhị phân đường ống (Pipelined Binary Adder Tree)** nhằm tối ưu $F_{max}$ và thông lượng (*Throughput*) trên FPGA (Intel Cyclone V / DE10).
 
 ## Thông số thiết kế
 * **Loại bộ lọc:** Low-pass FIR, 16 taps, cửa sổ Hamming
 * **Tần số lấy mẫu / Tần số cắt:** $f_s = 48\text{ kHz}$, $f_c = 4\text{ kHz}$ ($f_c / f_s = 1/12$)
-* **Định dạng dữ liệu & hệ số:** Signed 16-bit Fixed-Point **$Q_{1.15}$**
+* **Định dạng dữ liệu & hệ số:** Signed 16-bit Fixed-Point $Q_{1.15}$
 * **Độ rộng nội bộ:** Tích $Q_{2.30}$ (32-bit) $\to$ Tích lũy $Q_{6.30}$ (36-bit) $\to$ Cắt `acc[30:15]` + Saturation (`16'h7FFF` / `16'h8000`)
 * **Công cụ:** Python (`NumPy`, `SciPy`, `Matplotlib`), Verilog HDL, Intel Quartus Prime 18.1, ModelSim-Altera
 

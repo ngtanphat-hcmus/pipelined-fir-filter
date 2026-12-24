@@ -12,9 +12,9 @@
 
 ## 2. Phình bit (Bit-Growth) và Cắt bit đầu ra
 1. **Phép nhân ($Q_{1.15} \times Q_{1.15}$):**
-   * Bit phần nguyên: $1 + 1 = 2$; bit phần lẻ: $15 + 15 = 30$ $\implies$ **$Q_{2.30}$ (32 bit)**, hệ số phóng đại $2^{30}$.
+   * Bit phần nguyên: $1 + 1 = 2$; bit phần lẻ: $15 + 15 = 30$ $\implies$ $Q_{2.30}$ (**32 bit**), hệ số phóng đại $2^{30}$.
 2. **Cộng tích lũy 16 nhánh ($16 = 2^4$, 4 tầng cây cộng):**
-   * Mỗi tầng cộng 2 số làm phần nguyên tăng thêm 1 bit, phần lẻ giữ nguyên 30 bit $\implies$ sau 4 tầng ra **$Q_{6.30}$ (36 bit: `acc[35:0]`)**.
+   * Mỗi tầng cộng 2 số làm phần nguyên tăng thêm 1 bit, phần lẻ giữ nguyên 30 bit $\implies$ sau 4 tầng ra $Q_{6.30}$ (**36 bit**: `acc[35:0]`).
 3. **Đưa về ngõ ra 16-bit $Q_{1.15}$:**
    * Dịch phải 15 bit (`res = acc >> 15`, tương đương bỏ 15 bit lẻ quá nhỏ `acc[14:0]`) để hạ hệ số phóng đại từ $2^{30}$ về lại đúng $2^{15}$.
    * Đoạn cần lấy là `acc[30:15]` (1 bit dấu tại bit 30 + 15 bit phần lẻ `[29:15]`).
