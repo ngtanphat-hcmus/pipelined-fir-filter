@@ -1,3 +1,6 @@
+# Private local study guide (never push to public portfolio repo)
+docs/FIR_Project_Handbook.html
+
 # Python & Jupyter
 __pycache__/
 *.pyc
@@ -7,6 +10,7 @@ __pycache__/
 ~$*.docx
 
 # Quartus Prime generated artifacts
+quartus_proj/
 db/
 incremental_db/
 output_files/

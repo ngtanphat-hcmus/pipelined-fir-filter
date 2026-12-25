@@ -22,10 +22,10 @@ Thiết kế và kiểm chứng phần cứng mạch lọc thông thấp **FIR 1
   * [x] Stage 2.2: Mô phỏng bit-exact `fir_hardware_sim` cho Test Case 1 (`SQNR = 85.13 dB`, `0` saturation, max error `~1.25 LSB`)
   * [ ] Stage 2.3: Vẽ đáp ứng tần số, phổ FFT, kiểm thử Test Case 2 (BPSK + AWGN) & xuất `sim/input_x.hex`, `sim/golden_y.hex`
 * **Giai đoạn 2 — Bản vẽ Kiến trúc 16-Tap Datapath (Micro-Architecture)**
-  * [ ] Sơ đồ khối 16-tap đầy đủ độ rộng bit (`16 → 32 → 36 → 16`) & đường tín hiệu `valid_in` / `valid_out`
+  * [x] Sơ đồ khối 16-tap đầy đủ độ rộng bit (`16 → 32 → 36 → 16`) & đường tín hiệu `valid_in` / `valid_out` ([docs/fir_16tap_datapath.png](docs/fir_16tap_datapath.png))
 * **Giai đoạn 3 — Thiết kế RTL bằng Verilog**
-  * [ ] Bản A (Baseline — Không Pipeline)
-  * [ ] Bản B (Optimized — Pipelined Binary Adder Tree + Saturation)
+  * [ ] Bản A (Baseline — Không Pipeline, Latency = 2 clk)
+  * [ ] Bản B (Optimized — Pipelined Binary Adder Tree + Saturation, Latency = 6 clk)
 * **Giai đoạn 4 — Kiểm chứng Bit-Exact & Đo đạc trên FPGA**
   * [ ] Testbench tự kiểm tra trên ModelSim (`0` mismatch so với `golden_y.hex`)
   * [ ] Tổng hợp & đo TimeQuest trên Quartus 18.1 (so sánh `Fmax`, `Throughput`, `Latency`, `ALM`, `Register`, `DSP`)
@@ -38,5 +38,6 @@ Thiết kế và kiểm chứng phần cứng mạch lọc thông thấp **FIR 1
 * [PROJECT_PLAN.md](PROJECT_PLAN.md) — Kế hoạch tổng thể của dự án
 * [docs/01_architecture_analysis.md](docs/01_architecture_analysis.md) — Phân tích Adder Chain, Binary Adder Tree và Pipelining (Chặng 1–2)
 * [docs/02_fixed_point_q15.md](docs/02_fixed_point_q15.md) — Số học Fixed-Point $Q_{1.15}$, Bit-Growth, ví dụ tính tay & quy tắc Saturation (Chặng 3)
+* [docs/fir_16tap_datapath.png](docs/fir_16tap_datapath.png) — Bản vẽ kiến trúc 16-Tap Pipelined FIR Datapath (kèm file nguồn `.drawio`)
 * [docs/01_stage1_spec_and_rationale.md](docs/01_stage1_spec_and_rationale.md) — Tài liệu tra cứu lý thuyết & đặc tả ban đầu
 * [Python/golden_model.ipynb](Python/golden_model.ipynb) — Mô hình tham chiếu bit-exact bằng Python
